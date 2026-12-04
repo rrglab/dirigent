@@ -1,3 +1,20 @@
-# Agent instructions
+# Agent entry point — dirigent
 
-Read README.md, install in an isolated environment and run every documented test and example. Report the tested commit and actual results. Use synthetic data only; never include credentials, private data or internal integration configurations. A validation result is not independent proof or permission to execute.
+`dirigent/` implements local SQLite orchestration, checkpoint recovery, and a dispatch outbox; `examples/demo.py` uses a trusted synthetic worker. Read [README.md](README.md) for project scope.
+
+## Verify locally
+
+Use Python 3.11+ from a clean checkout. Run only the fixture commands below; report the exact revision, results and any skips.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+python -m unittest discover -s tests -v
+python examples/demo.py
+dirigent --help
+```
+
+## Boundaries
+
+Run local trusted workers only, in a dedicated workspace. An interrupted dispatch may have occurred and must be reconciled. Context rollback does not undo filesystem or external effects; there is no execution sandbox.
