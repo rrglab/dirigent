@@ -1,0 +1,22 @@
+# Dirigent
+
+Durable local mission orchestration with transactional SQLite events and dispatch outbox, explicit acceptance contracts, checkpointing and recovery. The mission survives a process restart independently of the selected worker.
+
+## Quick start
+
+```sh
+git clone https://github.com/rrglab/dirigent.git
+cd dirigent
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+python -m unittest discover -s tests -v
+python examples/demo.py
+dirigent --help
+```
+
+Python 3.11+, Linux/Unix. No runtime dependencies. The demo runs a trusted synthetic JSON worker and verifies its exact output separately. An interrupted started dispatch becomes uncertain; explicit reconciliation is required. Attempt fencing does not fence external effects. Checkpoint restore is logical context rollback, not filesystem or API rollback. This public core does not include a sandbox. The original bubblewrap adapter is excluded because live namespace isolation could not be verified in the test environment (NETLINK_ROUTE unavailable). Run only explicitly trusted workers in a dedicated workspace. No LOKI, private federation, external providers or production credentials are included.
+
+Design inspiration: Herdr (Apache-2.0) and T3 Code (MIT); no upstream source was copied. AI agents: read AGENTS.md.
+
+MIT.
