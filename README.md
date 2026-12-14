@@ -21,4 +21,7 @@ Python 3.11+, Linux/Unix. No runtime dependencies. The demo runs a trusted synth
 
 Design inspiration: Herdr (Apache-2.0) and T3 Code (MIT); no upstream source was copied.
 
-MIT.
+[RSAL 1.0](LICENSE), source-available.
+
+## Licensing
+Prospective releases follow [RSAL 1.0](LICENSE): free internal commercial use for up to two human users; commercial licensing from the third. AI agents do not count as people. Prior MIT grants remain valid; see [historical notice](LICENSE-LEGACY-MIT.txt). Paid subscriptions follow the [commercial policy](https://github.com/rrglab/rrglab/blob/main/COMMERCIAL-SUBSCRIPTION-POLICY.txt).
